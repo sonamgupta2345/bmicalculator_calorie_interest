@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            background-color: burlywood;
+            font-family: sans-serif;
+            background-color: rgb(108, 124, 116);
+        }
+        .container {
+            width: 415px;
+            height: 380px;
+            /* border: 1px solid green; */
+            margin: auto;
+            padding-left: 10px;
+            margin-top: 10%;
+
+            box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+            background-color: rgb(17, 159, 26);
+        }
+        
+        h1 {
+            text-align: center;
+            padding-top: 20px;
+        }
+        input select {
+            border:1px solid red;
+            border-radius: 4px;
+        }
+
+        #btn-calorie {
+            background-color: rgb(4, 97, 4);
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .calorie-input {
+            width: 270px;
+            height: 30px;
+            margin: auto;
+            
+        }
+
+        #result {
+            
+            text-align: center;
+            font-size: 18px;
+            color: #333;
+        }
+        #gender {
+            width: 276px;
+            height: 30px;
+        
+        }
+        #active{
+            width: 278px;
+            height: 30px;
+        }
+        .btn-cal{
+           width:408px;
+           height: 37px;
+           margin-top:30px;
+           text-align:center;
+           
+        }
+        .label-box-contain{
+            width:90px;
+            height:40px;
+            display: flex;
+            justify-content: space-arounduuuu;
+        }
+        .inputBox{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container ">
+        <h1>calorie calculator app </h1>
+        <div class="inputBox">   
+        <div  class="label-box-contain"> 
+            <label class="calorie-text" for="gender">gender:</label>
+        </div>
+        <select name="" id="gender">
+            <option value="">select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+        </select><br>
+         </div>  
+        <div class="inputBox">
+        <div  class="label-box-contain">  
+        <label class="calorie-text" for=""> age (year)</label>
+        </div>
+        <input type="number" class="calorie-input" name="" min="1" id="age"><br>
+        </div>
+         
+
+        <div class="inputBox">
+         <div  class="label-box-contain">  
+        <label class="calorie-text" for="">height (CM)</label>
+        </div>
+        <input type="number" name="" class="calorie-input" min="1" id="height"><br>
+        </div>
+         
+        <div class="inputBox"> 
+        <div  class="label-box-contain">  
+        <label class="calorie-text" for="">weight (kg)</label>
+         </div>
+
+        <input type="number" name="" class="calorie-input" min="1" id="weight" ><br>
+        </div>
+
+
+
+        <div class="inputBox">
+        <div class="label-box-contain">  
+        <label class="calorie-text" for="activity">activity level</label>
+        </div>
+        <select name="" id="active" class="calorie-input">
+            <option value="">select</option>
+            <option value="1.2">sedentary (little or no exercise)</option>
+            <option value="1.375">lightly active (light exercise 1-3 days/week)</option>
+            <option value="1.55">moderately active (moderate exercise 3-5 days/week)</option>
+            <option value="1.725">very active (hard exercise 6-7 days/week)</option>
+            <option value="1.9">super active (very hard exercise & physical job)</option>
+        </select>
+        </div>
+         
+        <div class="btn-cal">
+        <button id="btn-calorie" type="submit"> calculate calorie</button>
+          </div>
+        </form>
+        <div id="result"></div>
+    </div>
+    <script>     
+  function calculatebmr(gender, age, heightcm, weightkg) {
+    let bmr = 0;
+    if (gender === 'male') {
+      bmr = (10 * weightkg) + (6.25 * heightcm) - (5 * age) + 5;
+    } else if (gender === 'female') {
+      bmr = (10 * weightkg) + (6.25 * heightcm) - (5 * age) - 161;
+    }
+    return bmr;
+  }
+  document.getElementById('btn-calorie').addEventListener('click', function() {
+    const gender = document.getElementById('gender').value;
+    const age = parseInt(document.getElementById('age').value);
+    const height = parseFloat(document.getElementById('height').value);
+    const weight = parseFloat(document.getElementById('weight').value);
+    const active = parseFloat(document.getElementById('active').value);
+    if (!gender || !age || !height || !weight || !active) {
+      document.getElementById('result').innerHTML = " Please fill out all fields.";
+      return;
+    }
+    const bmr = calculatebmr(gender, age, height, weight);
+    const calories = Math.round(bmr * active);
+    document.getElementById('result').innerHTML = 
+      ` Your estimated daily calorie need is: <strong>${calories}</strong> kcal`;
+  });
+    </script>
+</body>
+</html>
